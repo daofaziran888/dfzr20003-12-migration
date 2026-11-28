@@ -95,6 +95,8 @@
       <span v-if="crossRefInfo" class="cross-ref-info">{{ crossRefInfo }}</span>
     </footer>
 
+    <RightsPublicationPanel v-if="showRightsWorkflow" />
+
     <!-- 跨模块传承链面板 -->
     <aside v-if="showHeritagePanel" class="heritage-panel" data-testid="heritage-panel">
       <div class="panel-head">
@@ -132,6 +134,7 @@ import {
 } from '@/api/backend-service'
 import { fetchJson } from '@/api/client'
 import type { EntryRow } from '@/data/types'
+import RightsPublicationPanel from './RightsPublicationPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
@@ -154,6 +157,9 @@ const chainEdges = ref<any[]>([])
 
 const showHeritageChainButton = computed(() =>
   ['skill_card', 'artisan'].includes(meta.key)
+)
+const showRightsWorkflow = computed(() =>
+  ['ip_right', 'publication'].includes(meta.key)
 )
 const stats = computed(() => [
   { label: meta.metrics[0], value: total.value },

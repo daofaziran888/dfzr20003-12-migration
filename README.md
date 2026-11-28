@@ -69,6 +69,24 @@ npm run dev
 | 传承评估 | `evaluation` | 评估报告 | 评估对象、评估周期、评分结果 |
 | 濒危抢救 | `emer_rescue` | 抢救项目 | 濒危等级、抢救方案、实施团队 |
 
+## 知识产权—出版图录用印工作流
+
+`ip_right` 与 `publication` 模块共用一组领域接口，处理权属迁移、复制许可和再版出片：
+
+- 存量权属登记只证明权利归属，不能替代明确到作品的复制许可。
+- 复制许可必须核对作品、用途和期限；同技艺的其他作品不得复用该授权。
+- 整批迁移未完成时，已完成录入且许可已签发的作品可单独再版；未核清作品不出片。
+- 已付印图录继续按原登记编号和实际用图范围核对，旧凭证不外溢为新作品的复制许可。
+
+主要接口：
+
+- `GET /api/rights-publication/state`：查看权属、迁移批次、图录凭证和再版请求。
+- `POST /api/rights-publication/reprint-requests`：提交再版请求，返回当日能否付印及续办回执。
+- `POST /api/rights-publication/print-verification`：验证图录可用权属凭证。
+- `GET /api/rights-publication/catalog-vouchers?original_registration_no=...`：从旧登记号重开已印图录并核对原插图。
+
+前端在“知识产权”和“出版成果”页面显示同一工作流面板。
+
 ## 约定
 
 - 全部模块共享`frontend/src/views/WorkbenchView.vue|tsx`和一套资源路由。
